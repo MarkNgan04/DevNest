@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevNest", "DevNest.csproj", "{48FDD11E-03E8-3596-FA14-301FE4134B68}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{48FDD11E-03E8-3596-FA14-301FE4134B68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48FDD11E-03E8-3596-FA14-301FE4134B68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48FDD11E-03E8-3596-FA14-301FE4134B68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48FDD11E-03E8-3596-FA14-301FE4134B68}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {073EC11C-D029-46C1-9A4D-2837738ACD3A}
+	EndGlobalSection
+EndGlobal

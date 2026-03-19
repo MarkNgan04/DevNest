@@ -1,0 +1,70 @@
+@using System.Runtime.ConstrainedExecution
+@using DevNest.ViewModels
+
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Achivements and  Certs";
+}
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<h1 class="mb-2 text-center"">Certifications</h1>
+<p class="mb-4 text-muted text-center" style="margin-bottom: 30px;">Each certification and achievement reflects continuous growth, dedication, and technical development.</p>
+
+
+<div class="d-flex overflow-auto py-2 justify-content-center" style="gap: 20px; width: 100%;">
+
+    @foreach (Certificate cert in Model.Certifications.OrderByDescending(c => c.Year))
+    {
+        <div class="card" style="width: 200px; flex: 0 0 auto;">
+            @if (!string.IsNullOrEmpty(cert.ImageUrl))
+            {
+                <img src="@cert.ImageUrl" class="card-img-top" alt="@cert.Title" style="object-fit: cover; width: 100%;">
+            }
+            <div class="card-body">
+                <h5 class="card-title" style="font-size: 18px;">@cert.Title</h5>
+                <p class="card-text" style="max-height: 3em; overflow: hidden; font-size: 13px;">
+                    @cert.ShortDescription
+                </p>
+                <a asp-action="Edit" asp-route-id="@cert.Id" class="btn btn-primary btn-sm mt-2">Edit</a>
+            </div>
+          
+        </div>
+    }
+</div>
+<hr />
+<h1 class="mb-2 text-center"">Achievements</h1>
+<p class="mb-4 text-muted text-center" style="margin-bottom: 30px;">Each certification and achievement reflects continuous growth, dedication, and technical development.</p>
+
+<div class="container">
+    <div class="row justify-content-center " style="gap: 3px;">
+        @foreach (Achievement achievement in Model.Achievements.OrderByDescending(c => c.StartYear))
+        {
+            <div class="col-auto" style="display: flex;">
+                <div class="card mb-3" style="width: 220px; flex: 1;">
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 16px;">@achievement.Title</h5>
+                        <p class="card-text text-muted" style="font-size: 14px; margin-top: -3px;">@achievement.Company</p>
+                        <p class="card-text text-muted" style="font-size: 14px;">
+                            @achievement.StartYear.ToString("yyyy") - @achievement.EndYear.ToString("yyyy")
+                        </p>
+                        <a asp-action="Edit" asp-controller="Achievements" asp-route-id="@achievement.Id" class="btn btn-primary btn-sm">Edit</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+
+
+</div>
+<div class="text-center">
+    <a asp-action="Index">Back to List</a>
+</div>
+
+
+
+

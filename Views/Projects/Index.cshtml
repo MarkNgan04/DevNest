@@ -1,0 +1,44 @@
+@model IEnumerable<DevNest.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+}
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<h1 class="mb-2 text-center">What I've Built</h1>
+<p class="mb-4 text-muted text-center">Every project is a part of my journey. Take a look at what I’ve built so far.</p>
+
+<div class="row g-3">
+    @foreach (Project project in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card d-flex flex-column" style="height: 600px;">
+                @if (!string.IsNullOrEmpty(project.ImageUrl))
+                {
+                    <img src="@project.ImageUrl" class="card-img-top" alt="@project.Title" style="height: 200px; object-fit: cover; width: 100%;">
+                }
+
+                <div class="card-body d-flex flex-column" style="overflow: hidden;">
+                    <h5 class="card-title">@project.Title</h5>
+                    <p class="card-text" style="max-height: 3em; overflow: hidden;">
+                        @project.ShortDescription
+                    </p>
+                    
+
+                    <div class="mt-auto" style="width: 50%;">
+                        <p class ="text-muted"">@project.DateCreated.ToString("MM/dd/yyyy")</p>
+                        <a asp-action="Details" asp-route-id="@project.Id" class="btn btn-primary w-100" style="background-color: #A23CFA; ">
+                            View Details
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-secondary w-100 mt-2">
+                            >Edit
+                        </a>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
