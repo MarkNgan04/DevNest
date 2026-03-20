@@ -3,10 +3,13 @@ namespace DevNest.Models
     public class Certificate
     {
        public int Id { get; set; }
-       public string ShortDescription { get; set; }
        public string Title { get; set; }
-       public DateTime Year { get; set; }
+       public string Company { get; set; }
+       public string Description { get; set; }
+       public string TechStack { get; set; }
+       public DateTime StartYear { get; set; }
+       public DateTime EndYear { get; set; }
        public string ImageUrl {get; set;}
-        public string FileUrl { get; set; }
+       public string FileUrl {get; set;}
     }
 }

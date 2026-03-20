@@ -61,7 +61,7 @@ namespace DevNest.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,ShortDescription,Title,Year,ImageUrl,FileUrl")] Certificate certificate)
+        public async Task<IActionResult> Create([Bind("Id,Title,Company,Description,TechStack,StartYear,EndYear,ImageUrl,FileUrl")] Certificate certificate)
         {
             if (ModelState.IsValid)
             {
@@ -93,7 +93,7 @@ namespace DevNest.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,ShortDescription,Title,Year,ImageUrl,FileUrl")] Certificate certificate)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Company,Description,TechStack,StartYear,EndYear,ImageUrl,FileUrl")] Certificate certificate)
         {
             if (id != certificate.Id)
             {

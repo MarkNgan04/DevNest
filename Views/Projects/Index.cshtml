@@ -14,7 +14,7 @@
     @foreach (Project project in Model)
     {
         <div class="col-md-3 mb-4">
-            <div class="card d-flex flex-column" style="height: 600px;">
+            <div class="card" style="width: 400px; flex: 0 0 auto">
                 @if (!string.IsNullOrEmpty(project.ImageUrl))
                 {
                     <img src="@project.ImageUrl" class="card-img-top" alt="@project.Title" style="height: 200px; object-fit: cover; width: 100%;">

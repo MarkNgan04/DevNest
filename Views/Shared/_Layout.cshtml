@@ -4,64 +4,115 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - DevNest</title>
-    <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DevNest.styles.css" asp-append-version="true" />
 </head>
-<body>
+
+<body style="margin: 0; padding: 0;">
+    
+    <!-- NAVBAR -->
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DevNest</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">DevNest</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1 justify-content-center">
+
+                <div class="navbar-collapse collapse d-sm-flex justify-content-center">
+                    <ul class="navbar-nav">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Projects" asp-action="Index">Portfolio</a>
+                            <a class="nav-link text-dark" asp-controller="Projects" asp-action="Index">Portfolio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">About</a>
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">About</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Certificates" asp-action="Index">Certifications</a>
+                            <a class="nav-link text-dark" asp-controller="Certificates" asp-action="Index">Certifications</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Blog</a>
+                            <a class="nav-link text-dark">Blog</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Resume</a>
+                            <a class="nav-link text-dark">Resume</a>
                         </li>
                     </ul>
                 </div>
 
-                <button onclick="window.location.href='/Home/Contact' " class="btn btn-outline-primary"
-                style="background-color: #A23CFA; color: white; border: none; margin-right: 30px;">Contact Me</button>
+                <button onclick="window.location.href='/Home/Contact'"
+                        class="btn"
+                        style="background-color:#A23CFA; color:white; border:none;">
+                    Contact Me
+                </button>
+
             </div>
         </nav>
     </header>
 
-
-
-
-
-    <div class="container">
-        <main role="main" class="pb-3">
+    <!-- MAIN CONTENT -->
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-4">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - DevNest - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <!-- FOOTER -->
+    <footer class="border-top text-muted mt-auto py-4" style="background-color:#A23CFA;">
+        <div class="container" style="color:white;">
+
+            <!-- HEADINGS -->
+            <div class="row text-center fw-bold mb-3" style="font-size: 25px;">
+                <div class="col  ">DevNest</div>
+                <div class="col ">Projects</div>
+                <div class="col ">Experience</div>
+                <div class="col ">Resources</div>
+                <div class="col ">Connect</div>
+            </div>
+
+            <!-- ROW 1 -->
+            <div class="row text-center mb-2" >
+                <div class="col footer-link" >Slogan Company</div>
+                <div class="col footer-link">View All Projects</div>
+                <div class="col footer-link">Certifications</div>
+                <div class="col footer-link">Resume / CV</div>
+                <div class="col footer-link">Contact</div>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="row text-center mb-2">
+                <div class="col footer-link"></div>
+                <div class="col footer-link">Featured Work</div>
+                <div class="col footer-link">Achievements</div>
+                <div class="col footer-link">Blog</div>
+                <div class="col footer-link">LinkedIn</div>
+            </div>
+
+            <!-- ROW 3 -->
+            <div class="row text-center mb-3">
+                <div class="col footer-link"></div>
+                <div class="col footer-link">Github Repositories</div>
+                <div class="col footer-link">Tech Stack</div>
+                <div class="col footer-link">Learning Journey</div>
+                <div class="col footer-link">Email</div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="text-center small" style="margin-top: 50px;">
+                © 2026 DevNest
+            </div>
         </div>
     </footer>
+
+    <!-- SCRIPTS -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

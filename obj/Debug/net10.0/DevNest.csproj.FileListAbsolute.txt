@@ -323,8 +323,6 @@
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/x93yhue6xg-{0}-muycvpuwrr-muycvpuwrr.gz
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/tlpz9ua2qc-{0}-87fc7y1x7t-87fc7y1x7t.gz
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/vfu1xkoks6-{0}-jfsiqqwiad-jfsiqqwiad.gz
-/Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/s3829ugb14-{0}-lmy8n7pluj-lmy8n7pluj.gz
-/Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/lbl5p0wh2f-{0}-lmy8n7pluj-lmy8n7pluj.gz
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/staticwebassets.build.json
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/staticwebassets.build.json.cache
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/staticwebassets.development.json
@@ -336,3 +334,6 @@
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/DevNest.pdb
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/DevNest.genruntimeconfig.cache
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/ref/DevNest.dll
+/Users/markngan/projects/DevNest/obj/Debug/net10.0/DevNest.sourcelink.json
+/Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/s3829ugb14-{0}-403o9992o6-403o9992o6.gz
+/Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/lbl5p0wh2f-{0}-403o9992o6-403o9992o6.gz

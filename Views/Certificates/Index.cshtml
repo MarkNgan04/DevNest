@@ -1,56 +1,115 @@
-@using System.Runtime.ConstrainedExecution
 @using DevNest.ViewModels
-
+@using System.Runtime.ConstrainedExecution
 @model ProfileViewModel
+
 @{
-    ViewData["Title"] = "Achivements and  Certs";
+    ViewData["Title"] = "Achievements and Certs";
 }
-<p>
+
+@* <p class="text-center">
     <a asp-action="Create">Create New</a>
+</p> *@
+
+<!-- CERTIFICATIONS -->
+<h1 class="mb-2 text-center"
+style="margin-top: 50px;">
+    Certifications
+</h1>
+<p class="mb-4 text-muted text-center" style="margin-bottom: 30px;">
+    Each certification and achievement reflects continuous growth, dedication, and technical development.
 </p>
 
-<h1 class="mb-2 text-center"">Certifications</h1>
-<p class="mb-4 text-muted text-center" style="margin-bottom: 30px;">Each certification and achievement reflects continuous growth, dedication, and technical development.</p>
+<div style="position: relative; width: 100%;">
+    <div id="certScroll"
+         class="d-flex overflow-auto py-2"
+         style="gap:28px; scroll-behavior: smooth; width: 81%; margin: 0 auto;">
+        @foreach (Certificate cert in Model.Certifications.OrderBy(c => c.EndYear))
+        {
+            <div class="card" style="width: 200px; flex: 0 0 auto;">
+                @if (!string.IsNullOrEmpty(cert.ImageUrl))
+                {
+                    <img src="@cert.ImageUrl"
+                         class="card-img-top"
+                         alt="@cert.Title"
+                         style="object-fit: cover; width: 100%; height: 150px;">
+                }
 
+                <div class="card-body">
+                    <h5 class="card-title" style="font-size: 18px;">
+                        @cert.Title
+                    </h5>
 
-<div class="d-flex overflow-auto py-2 justify-content-center" style="gap: 20px; width: 100%;">
+                    <p class="card-text text-muted"
+                       style="max-height: 3em; overflow: hidden; font-size: 13px;">
+                        @cert.Company
+                    </p>
+                </div>
 
-    @foreach (Certificate cert in Model.Certifications.OrderByDescending(c => c.Year))
-    {
-        <div class="card" style="width: 200px; flex: 0 0 auto;">
-            @if (!string.IsNullOrEmpty(cert.ImageUrl))
-            {
-                <img src="@cert.ImageUrl" class="card-img-top" alt="@cert.Title" style="object-fit: cover; width: 100%;">
-            }
-            <div class="card-body">
-                <h5 class="card-title" style="font-size: 18px;">@cert.Title</h5>
-                <p class="card-text" style="max-height: 3em; overflow: hidden; font-size: 13px;">
-                    @cert.ShortDescription
-                </p>
-                <a asp-action="Edit" asp-route-id="@cert.Id" class="btn btn-primary btn-sm mt-2">Edit</a>
+                <div>
+                    <p class="card-text text-muted" style="font-size: 14px; padding-left: 15px; padding-bottom: 10px;">
+                        @cert.EndYear.ToString("yyyy")
+                    </p>
+                </div>
             </div>
-          
-        </div>
-    }
+        }
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button onclick="scrollCerts(1)" 
+            style="position: absolute; right: -30px; top: 40%; z-index: 10; border: none; background: white; border-radius: 50%; width: 35px; height: 35px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+        ▶
+    </button>
 </div>
+
 <hr />
-<h1 class="mb-2 text-center"">Achievements</h1>
-<p class="mb-4 text-muted text-center" style="margin-bottom: 30px;">Each certification and achievement reflects continuous growth, dedication, and technical development.</p>
+
+<!-- Achievements Section stays the same -->
+
+<hr />
+
+<!-- ACHIEVEMENTS -->
+<h1 class="mb-2 text-center">Achievements</h1>
+<p class="mb-4 text-muted text-center" style="margin-bottom: 30px;">
+    Each certification and achievement reflects continuous growth, dedication, and technical development.
+</p>
 
 <div class="container">
-    <div class="row justify-content-center " style="gap: 3px;">
+    <div class="row justify-content-center align-items-center" style="gap: 10px;">
         @foreach (Achievement achievement in Model.Achievements.OrderByDescending(c => c.StartYear))
         {
-            <div class="col-auto" style="display: flex;">
-                <div class="card mb-3" style="width: 220px; flex: 1;">
+            <div class="col-auto d-flex">
+                <div class="card mb-4 d-flex flex-row" style="width: 350px;">
+
+                    @if (!string.IsNullOrEmpty(achievement.ImageUrl))
+                    {
+                        <img src="@achievement.ImageUrl"
+                             alt="@achievement.Title"
+                             class="rounded-start"
+                             style="width: 150px; height: 150px; object-fit: cover;">
+                    }
+
                     <div class="card-body">
-                        <h5 class="card-title" style="font-size: 16px;">@achievement.Title</h5>
-                        <p class="card-text text-muted" style="font-size: 14px; margin-top: -3px;">@achievement.Company</p>
+                        <h5 class="card-title" style="font-size: 16px;">
+                            @achievement.Title
+                        </h5>
+
+                        <p class="card-text text-muted"
+                           style="font-size: 14px; margin-top: -3px;">
+                            @achievement.Company
+                        </p>
+
                         <p class="card-text text-muted" style="font-size: 14px;">
                             @achievement.StartYear.ToString("yyyy") - @achievement.EndYear.ToString("yyyy")
                         </p>
-                        <a asp-action="Edit" asp-controller="Achievements" asp-route-id="@achievement.Id" class="btn btn-primary btn-sm">Edit</a>
+
+                        @* <a asp-action="Edit"
+                           asp-controller="Achievements"
+                           asp-route-id="@achievement.Id"
+                           class="btn btn-primary btn-sm mt-2">
+                            Edit
+                        </a> *@
                     </div>
+                    
                 </div>
             </div>
         }
@@ -58,13 +117,22 @@
 </div>
 
 
+<!-- SCROLL SCRIPT -->
+<script>
+    window.addEventListener('load', function() {
+        const scrollContainer = document.getElementById('certScroll');
+        if (scrollContainer) {
+            // Calculate center: half of scroll width minus half of container width
+            scrollContainer.scrollLeft = (scrollContainer.scrollWidth - scrollContainer.clientWidth) / 2;
+        }
+    });
 
-
-</div>
-<div class="text-center">
-    <a asp-action="Index">Back to List</a>
-</div>
-
-
-
-
+    function scrollCerts(direction) {
+        const container = document.getElementById('certScroll');
+        const scrollAmount = 220; // card width + gap
+        container.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+</script>
