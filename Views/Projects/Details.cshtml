@@ -14,9 +14,9 @@
                 <img src="@Model.ImageUrl" class="img-fluid rounded mb-3" alt="@Model.Title">
             }
             <p>@Model.Description</p>
-            @if (!string.IsNullOrEmpty(Model.Link))
+            @if (!string.IsNullOrEmpty(Model.FileUrl))
             {
-                <a href="@Model.Link" target="_blank" class="btn btn-success mt-2">View Live Project</a>
+                <a href="@Model.FileUrl" target="_blank" class="btn btn-success mt-2">View Live Project</a>
             }
         </div>
     </div>

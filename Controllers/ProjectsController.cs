@@ -23,7 +23,7 @@ namespace DevNest.Controllers
         public async Task<IActionResult> Index()
         {
             var projects = _context.Projects
-                           .OrderByDescending(p => p.DateCreated) // latest first
+                           .OrderByDescending(p => p.StartYear) // latest first
                            .ToList();
             return View(projects);
 
@@ -58,7 +58,7 @@ namespace DevNest.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,ShortDescription,Description,TechStack,ImageUrl,Link,DateCreated")] Project project)
+        public async Task<IActionResult> Create([Bind("Id,Title,Info,Description,WorkType,ProjectType,TechStack,StartYear,EndYear,ImageUrl,FileUrl")] Project project)
         {
             if (ModelState.IsValid)
             {
@@ -89,8 +89,8 @@ namespace DevNest.Controllers
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,ShortDescription,Description,TechStack,ImageUrl,Link,DateCreated")] Project project)
+            [ValidateAntiForgeryToken]
+            public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Info,Description,WorkType,ProjectType,TechStack,StartYear,EndYear,ImageUrl,FileUrl")] Project project)
         {
             if (id != project.Id)
             {
@@ -157,5 +157,6 @@ namespace DevNest.Controllers
         {
             return _context.Projects.Any(e => e.Id == id);
         }
+        
     }
 }
