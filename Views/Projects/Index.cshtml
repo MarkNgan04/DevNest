@@ -34,9 +34,15 @@
                                 <div class="badge text-wrap text-muted" style="background-color:@(project.WorkType=="Individual"?"pink":"#9FE4E9"); font-weight:normal;">
                                     @project.WorkType
                                 </div>
-                                <div class="badge text-wrap text-muted" style="background-color:@(project.ProjectType=="Machine Learning"?"pink":"#9FE4E9"); font-weight:normal;">
-                                    @project.ProjectType
-                                </div>
+                               <div class="badge text-wrap text-muted" 
+     style="background-color:@(
+         project.ProjectType == "Deep Learning" ? "#B3F9FF" : 
+         project.ProjectType == "Machine Learning" ? "#B9D4FF" :
+         project.ProjectType == "Web Development" ? "#FFD1FF" : 
+         "transparent"
+     ); font-weight: normal;">
+    @project.ProjectType
+</div>
                         
 
                             </div>
@@ -62,19 +68,25 @@
                                 </div>
                             }
                             <div style="margin-top: 5px">
-                            <a asp-action="Details"
+                            @* <a asp-action="Details"
                            asp-controller="Projects"
                            asp-route-id="@project.Id"
                            class="btn btn-primary btn-sm mt-2">
                             View Details
-                            </a> 
+                            </a>  *@
                             </div>
-                            @* <a asp-action="Edit"
+                            <a asp-action="Edit"
                            asp-controller="Projects"
                            asp-route-id="@project.Id"
                            class="btn btn-primary btn-sm mt-2">
                             Edit
-                            </a>  *@
+                            </a> 
+                             <a asp-action="Delete"
+                           asp-controller="Projects"
+                           asp-route-id="@project.Id"
+                           class="btn btn-primary btn-sm mt-2">
+                            Delete
+                            </a> 
                         
                         </div>
                     </div>

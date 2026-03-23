@@ -12,7 +12,7 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
+             <div class="form-group">
                 <label asp-for="Title" class="control-label"></label>
                 <input asp-for="Title" class="form-control" />
                 <span asp-validation-for="Title" class="text-danger"></span>
@@ -28,31 +28,21 @@
                 <input asp-for="Description" class="form-control" />
                 <span asp-validation-for="Description" class="text-danger"></span>
             </div>
-            
             <div class="form-group">
                 <label asp-for="WorkType" class="control-label"></label>
-                
-                <select asp-for="WorkType" class="form-control">
-                    <option value="">-- Select Work Type --</option>
-                    <option value="Project">Individual</option>
-                    <option value="Certification">Team</option>
-                </select>
-
+                <input asp-for="WorkType" class="form-control" />
                 <span asp-validation-for="WorkType" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="ProjectType" class="control-label"></label>
-                <select asp-for="ProjectType" class="form-control">
-                    <option value="">-- Select Project Type --</option>
-                    <option value="Web">Web</option>
-                    <option value="Mobile">Mobile</option>
-                    <option value="Desktop">Desktop</option>
-                    <option value="Game">Game</option>
-                    <option value="Other">Other</option>
-                </select>
+                <input asp-for="ProjectType" class="form-control" />
                 <span asp-validation-for="ProjectType" class="text-danger"></span>
             </div>
-           
+            <div class="form-group">
+                <label asp-for="TechStack" class="control-label"></label>
+                <input asp-for="TechStack" class="form-control" />
+                <span asp-validation-for="TechStack" class="text-danger"></span>
+            </div>
             <div class="form-group">
                 <label asp-for="StartYear" class="control-label"></label>
                 <input asp-for="StartYear" class="form-control" />

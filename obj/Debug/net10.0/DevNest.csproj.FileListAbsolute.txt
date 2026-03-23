@@ -262,7 +262,6 @@
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/scopedcss/bundle/DevNest.styles.css
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/scopedcss/projectbundle/DevNest.bundle.scp.css
-/Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/2ajyjewrdt-{0}-l55vy298te-l55vy298te.gz
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/p99nytuue7-{0}-61n19gt1b8-61n19gt1b8.gz
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/ggm2jhotn5-{0}-fr7q2aak1r-fr7q2aak1r.gz
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/6pcq5t0cw0-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -337,3 +336,4 @@
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/DevNest.pdb
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/DevNest.genruntimeconfig.cache
 /Users/markngan/projects/DevNest/obj/Debug/net10.0/ref/DevNest.dll
+/Users/markngan/projects/DevNest/obj/Debug/net10.0/compressed/2ajyjewrdt-{0}-2388hhohn1-2388hhohn1.gz

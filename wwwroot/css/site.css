@@ -48,3 +48,27 @@ body {
   position: absolute;
   left: -7px;
 }
+
+.btn-outline-purple {
+  color: #a23cfa;
+  border: 2px solid #a23cfa;
+  background-color: transparent;
+}
+
+.btn-outline-purple:hover {
+  background-color: #a23cfa;
+  color: white;
+}
+
+.btn-purple {
+  background-color: #a23cfa;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn.btn-purple:hover {
+  background-color: white;
+  color: #a23cfa;
+  border: 2px solid #a23cfa;
+}
