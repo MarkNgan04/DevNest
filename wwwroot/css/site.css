@@ -72,3 +72,6 @@ body {
   color: #a23cfa;
   border: 2px solid #a23cfa;
 }
+html {
+  scroll-behavior: smooth;
+}

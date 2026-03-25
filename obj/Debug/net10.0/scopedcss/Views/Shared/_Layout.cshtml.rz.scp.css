@@ -60,3 +60,7 @@ body[b-9xht86lljj] {
 .footer-link:hover[b-9xht86lljj] {
   color: #0077cc; /* color on hover */
 }
+
+html[b-9xht86lljj] {
+  scroll-behavior: smooth;
+}

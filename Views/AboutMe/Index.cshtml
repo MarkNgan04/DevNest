@@ -1,0 +1,85 @@
+@model IEnumerable<DevNest.Models.AboutMe>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@foreach (var abt in Model)
+{
+     @* <a asp-action="Edit"
+                   asp-controller="AboutMe"
+                   asp-route-id="@abt.id"
+                   class="btn btn-primary btn-sm mt-2">
+                    Edit
+                </a>  *@
+    <div class="container" style="min-height: 67vh; padding: 50px 0 50px 0">
+        <div class="row w-100 align-items-start" style="padding-bottom: 1rem;"> <!-- align-items-start aligns top -->
+
+            <!-- LEFT: Image -->
+            <div class="col-md-4 text-start">
+                <img src="https://res.cloudinary.com/dbltd9y5c/image/upload/v1774258625/Untitled_design_1_vtxdcq.jpg"
+                     class="img-fluid"
+                     style="height: 385px; width: 340px;" />
+            </div>
+
+            <!-- RIGHT: Text -->
+            <div class="col-md-8">
+                @foreach (var paragraph in abt.Information.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    <p class="text-start">@paragraph</p>
+                }
+
+                
+            </div>
+
+        </div>
+        <div class="row w-100">
+            <div class = "col-md-7">
+                <h1 class = "mb-1">Work Experience</h1>
+                <hr class="mb-4" style="background-color: #A23CFA; width:70%; height: 2px; border: none;"/>
+                     @foreach (var entry in abt.WorkExperience.Split(new[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        var lines = entry.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                        if (lines.Length >= 3)
+                        {
+                            <p class="mb-1"><strong>@lines[0]</strong></p>      @* Title in bold *@
+                            <p class="mb-1 text-muted" style="font-size:0.9rem;">@lines[1]</p>  @* Year *@
+                            <p class="mb-3">@lines[2]</p>                       @* Info with more bottom margin *@
+                        }
+                        else
+                        {
+                            foreach (var line in lines)
+                            {
+                                <p class="mb-3">@line</p>
+                            }
+                        }
+                    }
+            </div>
+            <div class = "col-md-5">
+                <h1 class = "mb-1">Skills</h1>
+                    <hr class="mb-4" style="background-color: #A23CFA; width:70%; height: 2px; border: none;"/>
+
+                          @foreach (var entry in abt.Skills.Split(new[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        var lines = entry.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                        if (lines.Length >= 2)
+                        {
+                            <p class="mb-1"><strong>@lines[0]</strong></p>      @* Title in bold *@
+                            <p class="mb-3">@lines[1]</p>                       @* Info with more bottom margin *@
+                        }
+                        else
+                        {
+                            foreach (var line in lines)
+                            {
+                                <p class="mb-3">@line</p>
+                            }
+                        }
+                    }
+
+            </div>
+            
+            
+           
+        </div>
+    </div>
+}

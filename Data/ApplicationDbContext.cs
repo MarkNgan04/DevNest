@@ -12,5 +12,6 @@ namespace DevNest.Data
 
         public DbSet<Certificate> Certificates { get; set; }
         public DbSet<Achievement> Achievements { get; set; }
+        public DbSet<AboutMe> AboutMe { get; set; }
     }
 }
